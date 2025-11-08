@@ -3,7 +3,7 @@
 #include <thread>
 #include <chrono>
 #include <vector>
-#include <windows.h> // ✅ for Beep()
+#include <windows.h> //  for Beep()
 
 using namespace std;
 
@@ -126,7 +126,7 @@ int main() {
 
         vector<pair<double, double>> trail;
 
-        // 🔊 Launch sound
+        //Launch sound
         playLaunchSound();
 
         while (true) {
@@ -164,3 +164,4 @@ int main() {
     cout << "\nGame over — thanks for playing!\n";
     return 0;
 }
+
