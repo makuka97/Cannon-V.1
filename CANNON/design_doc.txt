@@ -1,0 +1,208 @@
+CANNON  
+Written by Micajah Nordyke  
+Inspired by CS161 (Intro to Programming) and PHYS 201 (Physics I)
+------------------------------------------------------------
+
+PROJECT DESIGN AND DEVELOPMENT PLAN
+------------------------------------------------------------
+
+1. OVERVIEW
+------------------------------------------------------------
+Cannon will be a small terminal-based physics game where the player
+tries to hit a target by launching a projectile from a cannon. The player
+will input a launch angle and velocity, and the program will simulate
+the projectile’s flight using basic physics equations.
+
+The idea for this project came from combining what I’ve learned in
+CS161 about program structure and logic with the motion equations we’ve
+been studying in PHYS 201. I wanted to make something that feels like
+a mix of a programming assignment and a physics lab experiment — simple,
+interactive, and visual, even though it runs entirely in the console.
+
+The goal is to practice structuring programs, organizing code with
+functions, and applying physics concepts in a creative way.
+
+
+------------------------------------------------------------
+2. GAME FLOW
+------------------------------------------------------------
+The game will follow a simple interactive loop. Each round, the player:
+
+- Enters a launch angle (in degrees)
+- Enters an initial velocity
+- Watches the projectile travel across the screen
+- Sees where it lands compared to the target
+- Gets feedback on whether they hit or missed
+- Can try again until they hit the target
+
+The plan is for the game loop to repeat until the player successfully
+hits the target. Everything will be printed using text and symbols,
+so the entire game will play out in a terminal window.
+
+
+------------------------------------------------------------
+3. PHYSICS MODEL
+------------------------------------------------------------
+The projectile motion will be based on the standard two-dimensional
+equations used in PHYS 201. The x- and y-directions will be handled
+separately, with gravity only affecting the vertical motion.
+
+The program will simulate time in small increments, calculating
+new positions each step to trace out a parabolic path. Smaller
+time steps should make the motion appear smoother when drawn.
+
+I plan to use a constant gravitational acceleration (9.8 m/s²)
+and simple trigonometry to break the velocity into components.
+
+
+------------------------------------------------------------
+4. PROGRAM STRUCTURE
+------------------------------------------------------------
+The program will be divided into clear, focused functions. Each one
+will handle a specific part of the process, such as:
+
+- A physics function to compute position updates
+- A drawing function to render the animation frame
+- A function to check whether the target was hit
+- A main loop that coordinates user input and game flow
+
+This structure will make the program easier to debug and extend.
+It’s the same modular design style used in CS161 projects — small,
+single-purpose functions working together toward a clear outcome.
+
+
+------------------------------------------------------------
+5. VISUALIZATION APPROACH
+------------------------------------------------------------
+Since there are no graphics libraries involved, the game will rely
+on ASCII characters for visualization. The cannon will appear on
+the left, the target on the right, and the projectile will travel
+across the screen as a moving symbol (likely an asterisk).
+
+The program will repeatedly clear the screen and redraw the scene
+with the projectile in its updated position. This will create the
+illusion of motion by printing text quickly in sequence.
+
+The ground will be drawn with underscores, and the target will
+be represented by an “X.” Scaling will ensure the whole flight
+fits comfortably on screen.
+
+
+------------------------------------------------------------
+6. TIMING AND ANIMATION
+------------------------------------------------------------
+Animation will be handled by inserting a short delay between frames.
+This delay will control how smooth or fast the motion appears. The
+timing will probably need tuning — too slow makes it boring, too
+fast makes it unreadable. The goal is to find a good balance that
+feels fluid but not sluggish.
+
+
+------------------------------------------------------------
+7. FEEDBACK AND GAME BALANCE
+------------------------------------------------------------
+After each launch, the program will calculate where the projectile
+lands and compare it to the target’s position. If it lands within
+a small tolerance range, it’ll count as a hit.
+
+Otherwise, the player will see feedback like:
+- “Too short!” if they undershoot
+- “Too far!” if they overshoot
+
+The target distance will remain fixed for consistency so players
+can develop a sense of how angle and speed interact — almost like
+running repeatable trials in a physics lab.
+
+
+------------------------------------------------------------
+8. SOUND AND IMMERSION
+------------------------------------------------------------
+Even though it’s text-only, simple sounds will make the game feel
+more interactive. The plan is to use short console beeps to represent
+launch and impact events.
+
+Different tones can distinguish between actions — for example,
+a single rising tone for launch and a short, punchier one for impact.
+These details aren’t essential for gameplay but will add personality
+and retro charm.
+
+
+------------------------------------------------------------
+9. TITLE AND PRESENTATION
+------------------------------------------------------------
+Before the game starts, an ASCII title screen will display the name,
+author, and inspiration. Something like a banner reading “CANNON”
+followed by a credit line (“Written by Micajah Nordyke — Inspired by
+CS161 and PHYS 201”).
+
+The title screen will pause until the player presses Enter, then
+transition into gameplay. This gives the game a clear introduction
+and a small touch of polish.
+
+
+------------------------------------------------------------
+10. DEVELOPMENT PLAN
+------------------------------------------------------------
+The development will happen in stages to keep testing manageable
+and make debugging easier:
+
+1. Implement and test the basic physics calculations.
+2. Build the text-based drawing routine and test animation.
+3. Add user input and the gameplay loop.
+4. Integrate hit detection and feedback messages.
+5. Add sound effects and the title screen for polish.
+
+Each step will be tested individually before moving on to the next.
+This follows the same step-by-step approach used in CS161 projects.
+
+
+------------------------------------------------------------
+11. TESTING STRATEGY
+------------------------------------------------------------
+Testing will focus on both the physics logic and the game interaction.
+
+- Physics: Check that trajectories make sense and match expected ranges.
+- Display: Verify that the ASCII graphics line up properly and the screen clears between frames.
+- Input: Ensure invalid entries (like letters instead of numbers) don’t crash the game.
+- Feedback: Confirm that overshooting and undershooting are correctly detected.
+- Timing: Tune delay values until the animation feels right.
+
+Once each piece works in isolation, everything will be tested together
+in the full game loop.
+
+
+------------------------------------------------------------
+12. FUTURE IMPROVEMENTS
+------------------------------------------------------------
+If the first version works well, I might add:
+
+- Random target distances per round
+- Adjustable gravity or wind strength
+- A score system that counts attempts
+- Colored output for better visibility
+- Smarter scaling for larger screens
+- Sound file playback for better audio effects
+
+These features would make the game feel more complete and dynamic,
+but the first version will focus on getting the core mechanics solid.
+
+
+------------------------------------------------------------
+13. SUMMARY
+------------------------------------------------------------
+This document outlines the planned design and structure of the Cannon
+game before implementation. Once finished, it will serve as both a
+learning project and a fun way to visualize projectile motion in a
+real, interactive form.
+
+The project brings together programming fundamentals from CS161 and
+the physics of motion from PHYS 201, showing how both subjects can
+connect through creative problem-solving. The final result should be
+simple, playable, and educational — a little physics lab disguised as
+a terminal game.
+
+------------------------------------------------------------
+
+
+
+

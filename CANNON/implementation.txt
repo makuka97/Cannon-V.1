@@ -1,0 +1,213 @@
+CANNON  
+Pseudocode and Implementation Explanation  
+Written by Micajah Nordyke  
+Inspired by CS161 (Intro to Programming) and PHYS 201 (Physics I)
+------------------------------------------------------------
+
+DOCUMENT PURPOSE
+------------------------------------------------------------
+This document lays out the planned logic and pseudocode structure
+for the Cannon game before writing the actual C++ code. It breaks
+down the logic flow, describes how each function works conceptually,
+and explains how physics, timing, and animation are tied together.
+
+The idea is to map out *how* everything fits before coding —
+almost like a blueprint for the program. The final C++ version will
+follow this same logical structure.
+
+-----------------------------------------------------------
+ PROGRAM FLOW
+------------------------------------------------------------
+
+BEGIN PROGRAM
+
+    SHOW title screen
+        DISPLAY ASCII art logo
+        DISPLAY credits ("Written by Micajah Nordyke")
+        DISPLAY note about inspiration from CS161 and PHYS 201
+        WAIT for player to press ENTER
+
+    SETUP core constants:
+        G = 9.8            // gravity acceleration (m/s^2)
+        WIDTH = 80         // console width (columns)
+        HEIGHT = 25        // console height (rows)
+        TARGET_DIST = 90   // fixed distance to target (meters)
+        TOLERANCE = 2.0    // acceptable range for a hit
+        TIME_STEP = 0.1    // time increment for simulation
+
+    DISPLAY introduction text:
+        "Your goal is to hit the target by setting angle and velocity."
+
+    SET hit = FALSE
+    SET attempt = 1
+
+    WHILE hit == FALSE DO
+
+        PRINT attempt number
+        ASK player for:
+            - angle (in degrees)
+            - velocity (in m/s)
+
+        CONVERT angle from degrees to radians
+
+        INITIALIZE:
+            time = 0.0
+            x = 0.0
+            y = 0.0
+            trail = empty list of (x, y) coordinates
+
+        CALCULATE estimated flight values:
+            range = (v² * sin(2a)) / g
+            height = (v² * sin²(a)) / (2g)
+            // these values are used to scale drawing
+
+        PLAY "launch" sound (short system beep)
+
+        WHILE projectile is in air (y >= 0)
+            COMPUTE new x = v * cos(a) * time
+            COMPUTE new y = v * sin(a) * time - 0.5 * g * time²
+
+            IF y < 0 THEN
+                SET y = 0   // keep on ground for drawing
+
+            ADD (x, y) to trail
+
+            CLEAR screen
+            CALL drawField(trail, target position, range, height)
+            WAIT small delay (~0.05s for smooth animation)
+            INCREMENT time by TIME_STEP
+        END WHILE
+
+        PLAY "impact" sound (stronger tone)
+
+        DETERMINE landing distance = last x value in trail
+        PRINT landing distance and comparison to target
+
+        IF |landing - target| <= TOLERANCE THEN
+            PRINT "You hit the target!"
+            SET hit = TRUE
+        ELSE IF landing < target THEN
+            PRINT "Too short!"
+        ELSE
+            PRINT "Too far!"
+        END IF
+
+        INCREMENT attempt
+    END WHILE
+
+    PRINT "Game over — thanks for playing!"
+
+END PROGRAM
+
+------------------------------------------------------------
+FUNCTIONAL BREAKDOWN
+------------------------------------------------------------
+
+1. computeX(velocity, angle, time)
+------------------------------------------------------------
+Purpose:  
+Calculates the horizontal distance traveled by the projectile at
+a specific time using the formula:
+
+    x = v * cos(angle) * t
+
+Explanation:  
+This function models motion in the x-direction (horizontal). Since
+gravity doesn’t affect horizontal motion, x changes linearly over time.
+
+------------------------------------------------------------
+
+2. computeY(velocity, angle, time)
+------------------------------------------------------------
+Purpose:  
+Calculates the vertical height of the projectile at a given time:
+
+    y = v * sin(angle) * t - 0.5 * G * t²
+
+Explanation:  
+This function handles motion in the y-direction, which is influenced
+by gravity. The subtraction term gradually pulls the projectile down,
+producing the familiar parabolic arc.
+
+------------------------------------------------------------
+
+3. drawField(trail, targetDist, maxRange, maxHeight)
+------------------------------------------------------------
+Purpose:  
+Draws the ASCII representation of the playing field, the projectile
+trail, and the target.
+
+Algorithm:
+- Clear the console each frame (using escape code or system call)
+- Loop through rows (top to bottom) and columns (left to right)
+- Convert each cell’s coordinates to “world” positions in meters
+- Draw:
+    - “C” at the cannon’s position (bottom-left corner)
+    - “X” at the target position
+    - “*” for each point in the projectile’s trail
+    - “_” for the ground line
+    - spaces for everything else
+
+Conceptually:  
+The console acts like a scaled-down 2D coordinate system.  
+Rows represent height (y-axis), and columns represent distance (x-axis).
+
+------------------------------------------------------------
+
+4. main() – Game Controller
+------------------------------------------------------------
+Purpose:  
+Coordinates user input, physics updates, drawing, sound, and feedback.
+
+Conceptually:  
+main() acts as the “director” of the game. It handles all the
+interactions and flow — taking player input, running simulations,
+updating visuals, and deciding whether the target was hit.
+
+Structure:
+- Print intro
+- Run loop until hit is TRUE
+- Manage attempts, scoring, and visual updates
+
+------------------------------------------------------------
+DATA STRUCTURES AND VARIABLES
+------------------------------------------------------------
+- trail: vector of (x, y) pairs for projectile positions
+- G: gravitational constant
+- TIME_STEP: increment for simulation
+- targetDist: fixed target position in meters
+- attempt: counts player tries
+- hit: boolean flag for loop termination
+
+The trail list is key for animation it allows the projectile’s
+past positions to remain visible so the player can see the full arc.
+
+
+------------------------------------------------------------
+EXPECTED EXECUTION SEQUENCE
+------------------------------------------------------------
+1. Display title screen and intro.
+2. Ask for player inputs.
+3. Convert and compute initial conditions.
+4. Run frame-by-frame simulation loop:
+    - Calculate new position
+    - Update trail
+    - Redraw field
+    - Delay briefly
+5. End loop when projectile lands.
+6. Check hit condition and print result.
+7. Repeat until success.
+
+------------------------------------------------------------
+DEVELOPMENT GOALS
+------------------------------------------------------------
+The main goals for implementing this pseudocode are:
+- Keep the program modular and easy to read.
+- Get the animation smooth and consistent.
+- Keep physics accurate enough for learning value.
+- Make sure user interaction is simple and responsive.
+- Add just enough flair (sound, ASCII art) to make it feel alive.
+
+------------------------------------------------------------
+
+
